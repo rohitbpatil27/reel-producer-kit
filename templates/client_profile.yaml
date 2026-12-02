@@ -1,0 +1,51 @@
+# ==============================================================================
+# Reel Producer Client Profile Template
+# Copy this file to your client workspace (e.g. ./client_profile.yaml) and fill
+# in the client's details so the agent edits consistently across every video.
+# ==============================================================================
+
+client:
+  name: "Brand or Creator Name"
+  instagram_handle: "@yourclienthandle"
+  city_or_market: "Your City / Global"
+  niche: "Dermatology | Tailoring & Menswear | Bridal MUA | Education | Fitness"
+
+# Pick ONE base archetype from references/style_archetypes.md:
+#   - clinical_30fps    (Talking-head authority, retake pruning, punch-ins, B-roll, ST1 subs)
+#   - retail_30fps      (Product/menswear/showroom lookbook, woven tags, colorful racks, swatches)
+#   - editorial_60fps   (Music-synced 60fps luxury beauty/bridal/fashion, beat cuts, zero clutter)
+archetype: "clinical_30fps"
+
+video:
+  canvas: "1080x1920"
+  fps: 30                 # 30 (talking heads/retail) or 60 (silky bridal/fashion/cinematic B-roll)
+  color_target: "Rec.709 neutral daylight skin (avoid orange tint; normalize PC yuvj420p -> TV)"
+  punch_in_scales: [1.17, 1.32]   # Used for clinical_30fps / talking-head reels
+  cover_style: "editorial_borderless"  # editorial_borderless | macro_weave_headline | high_contrast_hook
+
+captions_and_badges:
+  spoken_language: "English"          # e.g., English, Kannada, Hindi, Spanish
+  subtitle_language: "English"        # Translated/transcribed language for viewer captions
+  subtitle_mode: "two_line_clinical"  # none | single_line_fast (<=19c) | two_line_clinical (<=18c/line)
+  badge_mode: "none"                  # none | hook_only | chapter
+  badge_style: "minimal_frosted"      # minimal_frosted | dark_glass | woven_atelier
+  prohibited_terms: []                # Words speaker never said (e.g. unmentioned drug/brand names)
+
+audio:
+  target_lufs: -14.5
+  true_peak_db: -1.0
+  voice_isolation_pct: 75             # DaVinci Fairlight Voice Isolation (if talking head)
+  music_relative_db: -12              # 10-13 dB below dialogue peak so audible on mobile speakers
+
+branding:
+  watermark_during_video: false       # Keep false for luxury beauty/editorial (zero distraction)
+  outro_card_path: ""                 # Optional transparent/black-bg 1080x1920 closing card PNG/MP4
+
+social_seo:
+  caption_languages: ["English"]      # e.g., ["English", "Kannada"] or ["English", "Hindi"]
+  cta_keyword: "INFO"                 # Single-word DM/Comment CTA (e.g., BOOK, CONSULT, BRIDE)
+  search_keywords:
+    - "primary search phrase"
+    - "city or specialty"
+    - "service category"
+  max_hashtags: 3                     # Strictly <= 3-5 niche topic hashtags
