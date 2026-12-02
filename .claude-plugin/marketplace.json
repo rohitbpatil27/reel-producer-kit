@@ -1,0 +1,11 @@
+{
+  "name": "reel-producer-kit",
+  "plugins": [
+    {
+      "name": "reel-producer-kit",
+      "source": "./",
+      "description": "Production-grade 9:16 Reels & Shorts editing skill (DaVinci Resolve Studio + Free FFmpeg) with 3 style archetypes, 30/60fps mastering, and 100-pt automated QA.",
+      "version": "1.0.0"
+    }
+  ]
+}

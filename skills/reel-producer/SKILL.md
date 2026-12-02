@@ -1,0 +1,110 @@
+---
+name: reel-producer
+description: Portable dual-engine vertical video production standard (DaVinci Resolve Studio + Free FFmpeg fallback) for 9:16 Instagram Reels and YouTube Shorts (30fps & 60fps). Covers retake/stammer pruning, cross-lighting color calibration, 4K->1080p macro cutaways, Instagram safe-zone subtitles, DirectWrite regional badges, -14.5 LUFS audio mixing, and 100-point automated QA.
+---
+
+# Reel Producer Standard
+
+This skill guides an AI agent through editing, color-matching, packaging, and quality-auditing vertical `1080x1920` (`9:16`) Reels and Shorts for any client or creator.
+
+## 0. First Run: Check Engine & Load Client Profile
+
+Before running edits on any workstation:
+1. Run `python <skill_dir>/scripts/preflight_check.py` to detect:
+   - OS (`Windows` / `macOS` / `Linux`), `ffmpeg` + `ffprobe`, `Pillow`, system UI fonts, headless Chrome/Edge (for complex regional scripts like Kannada/Hindi/Tamil/Telugu/Arabic), and **DaVinci Resolve Studio Scripting API**.
+   - **Dual-Engine Rule:** If DaVinci Resolve Studio Scripting connects, build an editable multi-track Resolve timeline (`Engine 1`). If Resolve Free or headless Linux/Mac without Resolve Studio is used, execute cleanly through `scripts/ffmpeg_assemble.py` (`Engine 2` — see [references/ffmpeg_fallback_guide.md](references/ffmpeg_fallback_guide.md)).
+2. Check the working project for `client_profile.yaml` (copy from `templates/client_profile.yaml` when onboarding a new client) and choose one of the three archetypes in [references/style_archetypes.md](references/style_archetypes.md):
+   - `clinical_30fps` (doctors, experts, education, coaches)
+   - `retail_30fps` (tailoring, menswear, jewelry, lookbooks, showrooms)
+   - `editorial_60fps` (bridal makeup artists, salons, luxury fashion/events)
+
+---
+
+## 1. Canvas & Meta Instagram Reels Safe-Zone Geometry (`1080 x 1920`)
+
+Never place headlines, subtitles, or faces where mobile app UI covers them:
+
+| UI Zone | Safe Margin | Pixel Coordinates | What Occupies It on Instagram |
+| :--- | :--- | :--- | :--- |
+| **Top App Bar** | `0 – 269 px` (`14%`) | `Y = 0 .. 269` | Reels title, Search, Camera icons |
+| **Upper Graphics Zone** | `270 – 420 px` | `Y = 270 .. 420` | Optional chapter/hook badges (clear of top UI & speaker crown) |
+| **1:1 Profile Grid Safe Box** | `420 – 1500 px` | `Y = 420 .. 1500` | Square profile grid crop center for Cover Thumbnails (keep eyes & titles inside) |
+| **Subtitle Sweet Spot** | `1190 – 1390 px` | Center `Y ~ 1270` (`Resolve ST1 Y = 386`) | Clears chin/chest AND stays safely above `@username` & bottom action bar |
+| **Bottom Caption/Handle** | `1430 – 1920 px` (`25–35%`) | `Y = 1430 .. 1920` (conservative `1248`) | Profile avatar, `@handle`, caption text, audio ticker, progress bar |
+| **Right Action Column** | `227 x 768 px` | `X = 853 .. 1080`, `Y = 1152 .. 1920` | Like, Comment, Share, Save, Audio pill |
+
+Verify every layout visually using `scripts/preview_ig_safe_zone.py --frame <sample.jpg> --out <check.jpg> --handle <client_handle>`.
+
+---
+
+## 2. Master Encoding Targets (`30 fps` vs `60 fps` Ingestion Standard)
+
+Never upload raw `4K` files directly to Instagram — Meta's server encoder softens 4K aggressively and shifts skin tones if Rec.709 color metadata is omitted.
+
+| Setting | `clinical_30fps` / `retail_30fps` | `editorial_60fps` |
+| :--- | :--- | :--- |
+| **Resolution** | `1080 x 1920` (`SAR 1:1`, Lanczos downsample from 4K) | `1080 x 1920` (`SAR 1:1`, Lanczos downsample from 4K) |
+| **Frame Rate** | `30.0 fps CFR` (`-r 30`) | `60.0 fps CFR` (`-r 60`, keep native 60fps phone shoots intact) |
+| **Codec / Profile** | `libx264` `High@L4.1`, `-preset slow`, `-crf 16`, `-maxrate 10M` | `libx264` `High@L4.2`, `-preset slow`, `-crf 15`, `-maxrate 12M` |
+| **Pixel / Color** | `yuv420p`, `bt709` primaries/trc/colorspace, `tv` range | `yuv420p`, `bt709` primaries/trc/colorspace, `tv` range |
+| **Audio** | `AAC-LC Stereo`, `48 kHz`, `256 kbps`, `-14.5 LUFS`, `-1.0 dBTP` | `AAC-LC Stereo`, `48 kHz`, `256 kbps`, `-14.5 LUFS`, `-1.0 dBTP` |
+
+Run `scripts/export_ig_master.py --fps <30|60> --out <Downloads/Client_FINAL.mp4>` (or pass `--input <precut.mp4>` in FFmpeg mode).
+
+---
+
+## 3. Color Uniformity & Camera Gotchas (Mandatory Checks)
+
+1. **PC Full-Range vs. TV-Range Clip Mismatch (`yuvj420p` vs `yuv420p`):**
+   - Many iPhone close-up/prep clips or mixed screen recordings encode in **full range (`yuvj420p`)**, while primary camera clips use **TV range (`yuv420p`)**. Mixing them causes severe black crushing or brightness pops across cuts.
+   - Normalize every `yuvj420p` input cleanly during ingest/pre-grade with FFmpeg: `scale=in_range=full:out_range=tv:w=1080:h=1920:flags=lanczos`.
+2. **Cross-Location Skin Tone Parity:**
+   - Measure luma/chroma differences across rooms (e.g., cool grey white-wall bounce vs. warm tungsten interior vs. amber/orange outdoor courtyard).
+   - Pick the **best skin-true interior clip as the reference anchor**, build a matching **6-tile contact sheet across all clips**, and balance midtones/highlights/saturation (`colorbalance` + `eq`) until skin tone, eye makeup, and fabric hues transition seamlessly without brightness jumps.
+3. **Fake `120 tbr` Phone Files:**
+   - Phone B-roll clips sometimes report `120/1 fps` container tags while actually holding only `~30 fps` unique frames. Always probe actual frame counts (`ffprobe -count_frames`) before applying `setpts` slow-motion, or `3x` slow-down will cause visibly stepped duplicate frames.
+4. **Pure Lanczos 4K Macro Crops:**
+   - When shooting vertical `2160x3840` (4K portrait), extract crystal-clear tight macro cutaways (`1440x2560` cropped directly around eyes, jewelry, or fabric selvedge -> downsampled `1080x1920` via `Lanczos`) for razor-sharp cut contrast instead of digitally zooming a 1080p source.
+
+---
+
+## 4. Pacing, Editing & Audio Craft
+
+1. **Zero-Delay Hook Onset (`<= 0.10s`):** Trim initial camera settle / deep breath down to `0–2 frames` so motion or clear speech lands on frame 1.
+2. **Retake, Stammer & Synonym-Padding Removal (Talking Heads):**
+   - Inspect sentence joins at high resolution and actually audition short trimmed WAV slices around tricky cuts or foreign/technical pronunciation fixes.
+   - Cut false starts AND redundant two-take restatements where the speaker repeats the exact same point twice. Keep gaps between clauses `<= 0.25s`.
+   - Use **Alternating Camera Punch-Ins** (`1.170x` wide vs `1.320x` chest/eye emphasis) on Track `V1`, or bridge body shifts with `4.0–4.7s` `V2` B-roll starting `20–30 frames` before the cut.
+3. **Zero-Shake B-Roll & Anti-Freeze Law:**
+   - Animate static AI/product images only with 2x-supersampled subpixel affine ease-out (`1.00x -> 1.07x`) and keep DaVinci `DynamicZoomEase = 0` (never use integer `zoompan`).
+   - Never freeze a screenshot of the speaker on `V2` while their voice keeps talking.
+4. **Audio Mixing (`-14.5 LUFS` Mobile Punch):**
+   - Apply Voice Isolation (`~75%` in Fairlight or gentle noise/highpass cleanup in FFmpeg) on speech `A1`.
+   - Keep music `A2` **10–13 dB below dialogue** (`~ -17.5 LUFS` raw stem before `-14.5 LUFS` mix normalization so music settles around `-24 to -26 dB` rather than becoming inaudible `-32 LUFS` mush), carved at `2.4 kHz` (`-3 dB`) with `highpass=f=90`.
+   - On `editorial_60fps` music montages, trim video cuts directly to measured musical onset/slam beats (verified via waveform transient peaks) and fade out cleanly over a dedicated closing studio card.
+
+---
+
+## 5. Subtitles, Badges & Regional Typography
+
+1. **Subtitle Safe-Width Law:**
+   - Either use **clean single-line chunks (`<= 19 chars`, `2–4 words`)** for fast retail/pacing OR compact **2-line chunks (`<= 18 chars/line`, hard ceiling `20 chars`)** for clinical explanations.
+   - **DaVinci Native `ST1` Track Styling (`Size=25, X=540, Y=386, --bg`):** Never call `SetProperty` on Resolve `ST1` items (crashes Resolve IPC). Patch exported `.drt` XML safely via `scripts/st1_style_drt.py` and re-import. Add `tl.AddTrack("subtitle")` BEFORE appending `.srt`.
+   - When spoken audio is in a regional language (Kannada, Hindi, Tamil, Telugu, etc.), render `ST1` subtitles in crisp conversational English (with strategic color tags: Gold `#FFD700`, Cyan `#00E5FF`, Coral `#FF4B4B`) unless single-language local is requested.
+2. **Regional Text Rendering (`Chrome DirectWrite` — Never Pillow):**
+   - Pillow breaks complex Indic conjuncts (*ottaksharas* / *matras*). Render non-Latin badges using Headless Chrome/Edge (`--headless=new --screenshot`) over transparent backgrounds (`native .png` stills — never QuickTime PNG MOVs).
+3. **Anti-Cookie-Cutter Rule:**
+   - Match badge aesthetics (or omit badges cleanly with `badge_mode = none`) per client archetype in [references/style_archetypes.md](references/style_archetypes.md). Luxury beauty/bridal showcases keep `100%` unobstructed borderless beauty frames during shots and reserve branding for the clean closing outro card.
+
+---
+
+## 6. Cover Thumbnails, Bilingual SEO Captions & Mandatory QA Gate
+
+1. **Cover Thumbnails (`1080x1920`, `1:1` & `3:4` Grid Safe):**
+   - Follow niche benchmarks ([references/benchmarks_playbook.md](references/benchmarks_playbook.md)): avoid clunky rectangular banner boxes, noisy stickers, and tiny corner logos. Keep eyes/titles centered inside `Y = 420..1500`.
+2. **Bilingual / Niche SEO Captions:**
+   - Use `ig-bilingual-seo` (or `ig-caption` + `ig-human` if installed): lead Line 1 (`<= 125 chars`) with a concrete keyword + hook, crisp English + regional paragraph if bilingual, **one clear CTA**, and `<= 3` targeted niche hashtags (zero `#fyp`/`#viral` walls).
+3. **Mandatory Self-Audit Before Delivery (`RPQI >= 95`):**
+   - Run `scripts/audit_and_rate_reel.py` (`--mode resolve` or `--mode file --video <final.mp4> --archetype <archetype>`).
+   - Extract and visually inspect a **cut-boundary contact sheet** + **`preview_ig_safe_zone.py`** mockup, and **listen** to the final rendered audio track (`mp3` extract) before delivering to the client.
+   - *Resolve Export Cleanup Rule:* Always call `tl.ClearMarkInOut()` and restore `SelectAllFrames=True` after partial test-frame renders.

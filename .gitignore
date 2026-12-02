@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+*.tmp
+*.mp4
+*.mov
+*.wav
+*.mp3
+!assets/*

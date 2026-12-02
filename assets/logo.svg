@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect x="14" y="14" width="100" height="100" rx="22" fill="#0F172A" stroke="#D4AF37" stroke-width="4"/>
+  <!-- 9:16 inner reel frame -->
+  <rect x="40" y="26" width="48" height="76" rx="8" fill="#1E293B" stroke="#F8FAFC" stroke-width="3"/>
+  <!-- Play / edit cut chevron -->
+  <polygon points="58,48 58,72 77,60" fill="#D4AF37"/>
+  <!-- Safe-zone caption pill bar -->
+  <rect x="47" y="83" width="34" height="7" rx="3.5" fill="#38BDF8"/>
+</svg>
