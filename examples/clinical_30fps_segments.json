@@ -1,0 +1,31 @@
+{
+  "fps": 30,
+  "subtitles_srt": "subtitles/captions_safe.srt",
+  "music": {
+    "path": "audio/subtle_ambient_bed.wav",
+    "fade_in": 0.6,
+    "fade_out": 2.0
+  },
+  "clips": [
+    {
+      "path": "raw/doctor_take_01.MOV",
+      "start": 0.12,
+      "duration": 2.90,
+      "keep_audio": true,
+      "zoom": 1.17
+    },
+    {
+      "path": "raw/clinical_broll_01.mp4",
+      "start": 0.00,
+      "duration": 4.20,
+      "keep_audio": false
+    },
+    {
+      "path": "raw/doctor_take_02.MOV",
+      "start": 14.30,
+      "duration": 5.40,
+      "keep_audio": true,
+      "zoom": 1.32
+    }
+  ]
+}

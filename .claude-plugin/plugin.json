@@ -3,8 +3,11 @@
   "description": "Dual-engine vertical video production skill (DaVinci Resolve Studio + Free FFmpeg fallback) for high-retention 9:16 Instagram Reels & Shorts with 30fps/60fps mastering, mobile safe-zone captions, cross-location color matching, and 100-point automated QA.",
   "version": "1.0.0",
   "author": {
-    "name": "Rohit B. Patil"
+    "name": "Rohit B. Patil",
+    "url": "https://github.com/rohitbpatil27"
   },
+  "homepage": "https://github.com/rohitbpatil27/reel-producer-kit",
+  "repository": "https://github.com/rohitbpatil27/reel-producer-kit",
   "license": "MIT",
   "keywords": ["instagram", "reels", "shorts", "davinci-resolve", "ffmpeg", "video-editing", "color-grading", "subtitles"]
 }

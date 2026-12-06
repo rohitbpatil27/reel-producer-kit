@@ -1,0 +1,7 @@
+# Python dependencies for Reel Producer Kit
+# Core timeline assembly, audio normalization, and MP4 checks use only Python stdlib + FFmpeg.
+# Install Pillow for Instagram safe-zone overlay mockups (preview_ig_safe_zone.py):
+Pillow>=10.0.0
+
+# Optional fallback FFmpeg binary if FFmpeg is not installed system-wide on PATH:
+# imageio-ffmpeg>=0.5.1

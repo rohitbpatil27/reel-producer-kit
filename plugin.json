@@ -4,8 +4,11 @@
   "version": "1.0.0",
   "description": "Production-grade vertical Reels & Shorts editing skill for AI agents: Dual-Engine (DaVinci Resolve Studio + Free FFmpeg), 30fps & 60fps mastering, cross-lighting color matching, Instagram safe-zone subtitles, and automated 100-point quality QA across Clinical, Retail/Lookbook, and Luxury Editorial niches.",
   "author": {
-    "name": "Rohit B. Patil"
+    "name": "Rohit B. Patil",
+    "url": "https://github.com/rohitbpatil27"
   },
+  "homepage": "https://github.com/rohitbpatil27/reel-producer-kit",
+  "repository": "https://github.com/rohitbpatil27/reel-producer-kit",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Set up a new client profile and edit this raw video for Instagram Reels",

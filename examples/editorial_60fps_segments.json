@@ -1,0 +1,38 @@
+{
+  "fps": 60,
+  "outro_card": "assets/studio_outro.png",
+  "outro_duration": 2.35,
+  "music": {
+    "path": "audio/soundtrack_60fps.wav",
+    "fade_in": 0.15,
+    "fade_out": 1.0
+  },
+  "clips": [
+    {
+      "path": "raw/prep_closeup.MOV",
+      "start": 25.00,
+      "duration": 1.77,
+      "range": "full",
+      "vf": "hqdn3d=1.2:1.2:3:3,colorbalance=rs=0.010:gs=-0.010:bs=-0.010,eq=contrast=1.03:saturation=0.95"
+    },
+    {
+      "path": "raw/hallway_reveal.MOV",
+      "start": 5.60,
+      "duration": 3.57,
+      "vf": "colorbalance=rs=0.005:gs=-0.025:bs=0.045,eq=contrast=1.02:brightness=0.015:gamma=1.08:saturation=0.98"
+    },
+    {
+      "path": "raw/hero_portrait.MOV",
+      "start": 0.00,
+      "duration": 2.10,
+      "crop": "1440:2560:680:240",
+      "vf": "eq=contrast=1.05:brightness=0.020:gamma=1.03:saturation=1.03"
+    },
+    {
+      "path": "raw/outdoor_daylight.MOV",
+      "start": 2.20,
+      "duration": 2.67,
+      "vf": "colorbalance=rs=-0.050:gs=0.002:bs=0.068:rm=-0.055:gm=0.004:bm=0.075,eq=contrast=1.03:brightness=0.025:gamma=1.08:saturation=0.91"
+    }
+  ]
+}
