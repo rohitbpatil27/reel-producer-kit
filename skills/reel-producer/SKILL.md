@@ -74,7 +74,7 @@ Run `scripts/export_ig_master.py --fps <30|60> --out <Downloads/Client_FINAL.mp4
 2. **Retake, Stammer & Synonym-Padding Removal (Talking Heads):**
    - Inspect sentence joins at high resolution and actually audition short trimmed WAV slices around tricky cuts or foreign/technical pronunciation fixes.
    - Cut false starts AND redundant two-take restatements where the speaker repeats the exact same point twice. Keep gaps between clauses `<= 0.25s`.
-   - Use **Alternating Camera Punch-Ins** (`1.170x` wide vs `1.320x` chest/eye emphasis) on Track `V1`, or bridge body shifts with `4.0–4.7s` `V2` B-roll starting `20–30 frames` before the cut.
+   - Use **Alternating Camera Punch-Ins** (`1.170x` wide vs `1.320x` chest/eye emphasis) on Track `V1`, or bridge body shifts with `4.0–4.7s` `V2` B-roll starting `20–30 frames` before the cut. When the presenter demonstrates fabrics/products on a counter in the lower third, use `1.07x` wide or `1.17x` with `Tilt = +140` to keep both presenter and counter in frame, and zoom macro fabric hooks/B-roll to `1.44x–1.50x`.
 3. **Zero-Shake B-Roll & Anti-Freeze Law:**
    - Animate static AI/product images only with 2x-supersampled subpixel affine ease-out (`1.00x -> 1.07x`) and keep DaVinci `DynamicZoomEase = 0` (never use integer `zoompan`).
    - Never freeze a screenshot of the speaker on `V2` while their voice keeps talking.
@@ -93,8 +93,9 @@ Run `scripts/export_ig_master.py --fps <30|60> --out <Downloads/Client_FINAL.mp4
    - When spoken audio is in a regional language (Kannada, Hindi, Tamil, Telugu, etc.), render `ST1` subtitles in crisp conversational English (with strategic color tags: Gold `#FFD700`, Cyan `#00E5FF`, Coral `#FF4B4B`) unless single-language local is requested.
 2. **Regional Text Rendering (`Chrome DirectWrite` — Never Pillow):**
    - Pillow breaks complex Indic conjuncts (*ottaksharas* / *matras*). Render non-Latin badges using Headless Chrome/Edge (`--headless=new --screenshot`) over transparent backgrounds (`native .png` stills — never QuickTime PNG MOVs).
-3. **Anti-Cookie-Cutter Rule:**
+3. **Anti-Cookie-Cutter & Counter-Tag Placement Rule:**
    - Match badge aesthetics (or omit badges cleanly with `badge_mode = none`) per client archetype in [references/style_archetypes.md](references/style_archetypes.md). Luxury beauty/bridal showcases keep `100%` unobstructed borderless beauty frames during shots and reserve branding for the clean closing outro card.
+   - For **Atelier / menswear counter tags** over talking-head shots, place tags in the **lower-middle counter/waist zone (`Y ≈ 1075–1290 px`, `Tilt = -850` to `-1065` from a `top: 225px` base)** so they sit cleanly below the speaker's face and above `ST1` subtitles (`Y = 386`), and keep `ST1` cues focused on key hooks, bases, benefits, and CTA lines rather than duplicating B-roll tag lists.
 
 ---
 
