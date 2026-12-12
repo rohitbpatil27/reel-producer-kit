@@ -65,6 +65,8 @@ Run `scripts/export_ig_master.py --fps <30|60> --out <Downloads/Client_FINAL.mp4
    - Phone B-roll clips sometimes report `120/1 fps` container tags while actually holding only `~30 fps` unique frames. Always probe actual frame counts (`ffprobe -count_frames`) before applying `setpts` slow-motion, or `3x` slow-down will cause visibly stepped duplicate frames.
 4. **Pure Lanczos 4K Macro Crops:**
    - When shooting vertical `2160x3840` (4K portrait), extract crystal-clear tight macro cutaways (`1440x2560` cropped directly around eyes, jewelry, or fabric selvedge -> downsampled `1080x1920` via `Lanczos`) for razor-sharp cut contrast instead of digitally zooming a 1080p source.
+5. **Showroom Harsh LED Neutral-Daylight CDL (`SetCDL`):**
+   - When indoor showroom overhead LEDs cast warm/amber spotlight glare on the speaker's face and light-colored shirts, apply `Slope: "0.91 0.97 1.06"`, `Offset: "-0.01 -0.01 0.00"`, `Power: "1.04 1.01 0.98"`, `Saturation: "0.90"` across all speaker `V1` clips.
 
 ---
 
@@ -76,7 +78,7 @@ Run `scripts/export_ig_master.py --fps <30|60> --out <Downloads/Client_FINAL.mp4
    - Cut false starts AND redundant two-take restatements where the speaker repeats the exact same point twice. Keep gaps between clauses `<= 0.25s`.
    - Use **Alternating Camera Punch-Ins** (`1.170x` wide vs `1.320x` chest/eye emphasis) on Track `V1`, or bridge body shifts with `4.0–4.7s` `V2` B-roll starting `20–30 frames` before the cut. When the presenter demonstrates fabrics/products on a counter in the lower third, use `1.07x` wide or `1.17x` with `Tilt = +140` to keep both presenter and counter in frame, and zoom macro fabric hooks/B-roll to `1.44x–1.50x`.
 3. **Zero-Shake B-Roll & Anti-Freeze Law:**
-   - Animate static AI/product images only with 2x-supersampled subpixel affine ease-out (`1.00x -> 1.07x`) and keep DaVinci `DynamicZoomEase = 0` (never use integer `zoompan`).
+   - Animate static AI/product images only with 2x-supersampled subpixel affine ease-out (`1.00x -> 1.07x`) and keep DaVinci `DynamicZoomEase = 0` (never use integer `zoompan`). For menswear/retail fabric reels, pair `[Real Counter Fabric Roll (2.6–3.0s) -> Swatch-Matched AI Lookbook (3.0–3.5s)]` into one composite `V2` clip.
    - Never freeze a screenshot of the speaker on `V2` while their voice keeps talking.
 4. **Audio Mixing (`-14.5 LUFS` Mobile Punch):**
    - Apply Voice Isolation (`~75%` in Fairlight or gentle noise/highpass cleanup in FFmpeg) on speech `A1`.
@@ -104,7 +106,7 @@ Run `scripts/export_ig_master.py --fps <30|60> --out <Downloads/Client_FINAL.mp4
 1. **Cover Thumbnails (`1080x1920`, `1:1` & `3:4` Grid Safe):**
    - Follow niche benchmarks ([references/benchmarks_playbook.md](references/benchmarks_playbook.md)): avoid clunky rectangular banner boxes, noisy stickers, and tiny corner logos. Keep eyes/titles centered inside `Y = 420..1500`.
 2. **Bilingual / Niche SEO Captions:**
-   - Use `ig-bilingual-seo` (or `ig-caption` + `ig-human` if installed): lead Line 1 (`<= 125 chars`) with a concrete keyword + hook, crisp English + regional paragraph if bilingual, **one clear CTA**, and `<= 3` targeted niche hashtags (zero `#fyp`/`#viral` walls).
+   - Use `ig-bilingual-seo` (or `ig-caption` + `ig-human` if installed): lead Line 1 (`<= 125 chars`) with a concrete keyword + hook, crisp English + regional paragraph if bilingual (avoiding zero-width non-joiners `\u200c`/`\u200b` in Indic text, using contractions & varied sentence lengths for `detect.py >= 70 PASS`), **one clear CTA**, and `<= 3` targeted niche hashtags (zero `#fyp`/`#viral` walls).
 3. **Mandatory Self-Audit Before Delivery (`RPQI >= 95`):**
    - Run `scripts/audit_and_rate_reel.py` (`--mode resolve` or `--mode file --video <final.mp4> --archetype <archetype>`).
    - Extract and visually inspect a **cut-boundary contact sheet** + **`preview_ig_safe_zone.py`** mockup, and **listen** to the final rendered audio track (`mp3` extract) before delivering to the client.
