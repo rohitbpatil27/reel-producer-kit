@@ -54,10 +54,19 @@ Weave in local Bijapur / North Karnataka context **only where it genuinely stren
 
 ## 4. Production Output Standard (Reach Agency)
 
-For every approved reel concept, generate and sync to both `C:\Projects\04_Clients & Business\Reach Agency\clients\kapilcollection\videoEditing\reels\<slug>\` and the workspace mirror `clients\kapil-collection\reels\<slug>\`:
+For every approved reel concept, generate and sync to `C:\Projects\04_Clients & Business\Reach Agency\clients\kapilcollection\videoEditing\reels\<slug>\` (plus copy the 2-page PDF to `C:\Projects\04_Clients & Business\Reach Agency\clients\kapilcollection\scripts\`):
 1. **`SCRIPT.md`**: Teleprompter NK Kannada script with acting cues, timed beat sheet (`1.000x` wide vs `1.150x` punch-in), and DaVinci Resolve track layout (Badges at `Y = -280`).
-2. **`CAPTION.txt`**: Instagram SEO-first caption (key search terms in the first 125 chars, single keyword CTA, Sharoff Bazaar address & phone).
+2. **`CAPTION.txt`**: Instagram SEO-first caption linted with `skills/ig-caption/caption.py` (`VERDICT READY`: key search terms in first `<125` chars so it lands whole before `... more`, max **5 hashtags**, single keyword CTA, Sharoff Bazaar address & phone).
 3. **`headline_badges/`**: 4 transparent `1080x1920` PNG badges in Kapil Collection's Crimson (`#8B0000`), Gold (`#C5A059`), and Cream (`#FDF8F0`) theme.
-4. **2-Page Print-Ready PDF**: ReportLab A4 Shoot Guide (Page 1: Header, Quick Stats, Props, NK Kannada Teleprompter; Page 2: Beat Sheet & Caption).
+4. **2-Page Print-Ready PDF**: ReportLab A4 Shoot Guide (Page 1: Header, Quick Stats, Props, NK Kannada Teleprompter; Page 2: Beat Sheet & Caption), saved in both the reel folder and `scripts/`.
 5. **Hook Audit**: Score every hook using `skills/ig-reel/hookscore.py` before finalizing (target `75+ STRONG`).
 6. **`TELEPROMPTER.txt` (When Shooting on Glass Teleprompter / DigioCraft ProShot V5)**: Plain UTF-8 `.txt` with 3–5 words per line, stripped of beat numbers/timecodes/camera cues, blank line between beats, and 2–3 blank buffer lines top/bottom.
+
+---
+
+## 5. Validated Reel Categories (In Addition to Core Shirting/Readymade/Gifting)
+
+- **Kurta Fabrics:** Linen Club breathable weaves (Haldi/summer), self-jacquard cotton (Puja/family), and textured festive weaves (Sangeet) in custom 2.50m–3.00m cuts.
+- **Groom Squad Matching Formals:** Readymade formal shirt-trouser sets (sizes 38–44) and full *thaan*/rolls from Raymond, Siyaram's, Arvind, and Linen Club for 5–20+ friends with zero shade mismatch.
+- **Jacket & Blazer Suiting Fabrics:** Strictly **suiting & jacket fabric material** (1.50m jacket cuts / 3.00m suit lengths for Nehru jackets, Bandhgalas, and 2-piece blazers)—never claim ready-made blazer specialization.
+- **White & White Combination (Politicians / Public Leaders / Advocates):** Non-transparent 2-ply optical-white cotton shirting, Linen Club white + white trouser suiting for Vijayapura's heat, and readymade micro-fused collar white formal sets.
