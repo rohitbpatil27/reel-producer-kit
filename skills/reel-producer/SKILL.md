@@ -47,7 +47,7 @@ Never upload raw `4K` files directly to Instagram — Meta's server encoder soft
 | **Frame Rate** | `30.0 fps CFR` (`-r 30`) | `60.0 fps CFR` (`-r 60`, keep native 60fps phone shoots intact) |
 | **Codec / Profile** | `libx264` `High@L4.1`, `-preset slow`, `-crf 16`, `-maxrate 10M` | `libx264` `High@L4.2`, `-preset slow`, `-crf 15`, `-maxrate 12M` |
 | **Pixel / Color** | `yuv420p`, `bt709` primaries/trc/colorspace, `tv` range | `yuv420p`, `bt709` primaries/trc/colorspace, `tv` range |
-| **Audio** | `AAC-LC Stereo`, `48 kHz`, `256 kbps`, `-14.5 LUFS`, `-1.0 dBTP` | `AAC-LC Stereo`, `48 kHz`, `256 kbps`, `-14.5 LUFS`, `-1.0 dBTP` |
+| **Audio** | `AAC-LC Stereo`, `48 kHz`, `256 kbps`, `-14.5 LUFS`, `<= -1.0 dBTP` (`loudnorm=TP=-1.5`) | `AAC-LC Stereo`, `48 kHz`, `256 kbps`, `-14.5 LUFS`, `<= -1.0 dBTP` (`loudnorm=TP=-1.5`) |
 
 Run `scripts/export_ig_master.py --fps <30|60> --out <Downloads/Client_FINAL.mp4>` (or pass `--input <precut.mp4>` in FFmpeg mode).
 
@@ -73,10 +73,12 @@ Run `scripts/export_ig_master.py --fps <30|60> --out <Downloads/Client_FINAL.mp4
 ## 4. Pacing, Editing & Audio Craft
 
 1. **Zero-Delay Hook Onset (`<= 0.10s`):** Trim initial camera settle / deep breath down to `0–2 frames` so motion or clear speech lands on frame 1.
-2. **Retake, Stammer & Synonym-Padding Removal (Talking Heads):**
-   - Inspect sentence joins at high resolution and actually audition short trimmed WAV slices around tricky cuts or foreign/technical pronunciation fixes.
+2. **Retake, Stammer, High-Pitch Ending & Completeness Discipline (Talking Heads):**
+   - Inspect sentence joins at high resolution and actually audition short trimmed WAV slices around tricky cuts or foreign/technical pronunciation fixes. For Kannada/regional transcription, use `gemini-3.8-flash` (avoid `gemini-3.5-flash-lite`, which skips Indic words).
    - Cut false starts AND redundant two-take restatements where the speaker repeats the exact same point twice. Keep gaps between clauses `<= 0.25s`.
-   - Use **Alternating Camera Punch-Ins** (`1.170x` wide vs `1.320x` chest/eye emphasis) on Track `V1`, or bridge body shifts with `4.0–4.7s` `V2` B-roll starting `20–30 frames` before the cut. When the presenter demonstrates fabrics/products on a counter in the lower third, use `1.07x` wide or `1.17x` with `Tilt = +140` to keep both presenter and counter in frame, and zoom macro fabric hooks/B-roll to `1.44x–1.50x`.
+   - **High-Pitch Ending & Smoothness EQ:** For speakers new to camera who end sentences at a sharp/high pitch, apply warm high-mid EQ (`equalizer=f=3600:width_type=q:width=1.0:g=-2.8,highshelf=f=6500:g=-2.0`) and `20–25ms` audio micro-fades (`afade`) at take boundaries.
+   - **Post-Edit Completeness Audit:** After micro-trimming internal stammers, run a `gemini-3.8-flash` completeness audit on the assembled mix to catch and restore any clipped word onsets (`0.10–0.25s`) before final export.
+   - Use **Alternating Camera Punch-Ins** (`1.170x` wide vs `1.320x` chest/eye emphasis) on Track `V1`, or bridge body shifts with `4.0–4.7s` `V2` B-roll/HyperFrames starting `20–30 frames` before the cut. When the presenter demonstrates fabrics/products on a counter in the lower third, use `1.07x` wide or `1.17x` with `Tilt = +140` to keep both presenter and counter in frame, and zoom macro fabric hooks/B-roll to `1.44x–1.50x`.
 3. **Zero-Shake B-Roll, Stabilization & Smooth Transitions:**
    - Run 2-pass FFmpeg `vidstabdetect` (`shakiness=8:accuracy=15`) + `vidstabtransform` (`smoothing=22:zoom=4:optzoom=1:interpol=bicubic`, using `cwd` + relative `.trf` filename on Windows) on handheld/gimbal clips so every shot is tripod-steady.
    - For voiceover-only / fast-cut reels (`30–35s` target for high 3s hold + completion), chain `0.25s` smooth `xfade` transitions (`fade`, `smoothleft`, `dissolve`) between stabilized + AI clips, and align brand visuals (e.g., *Raymond*, *Siyaram*) to exact spoken word timestamps.
