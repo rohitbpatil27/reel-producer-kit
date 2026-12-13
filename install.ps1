@@ -25,6 +25,7 @@ switch ($Target) {
         New-Item -ItemType Directory -Force -Path $Dest | Out-Null
         Copy-Item -Recurse -Force "$RepoRoot\skills\reel-producer" "$Dest\reel-producer"
         Copy-Item -Recurse -Force "$RepoRoot\skills\ig-bilingual-seo" "$Dest\ig-bilingual-seo"
+        Copy-Item -Recurse -Force "$RepoRoot\skills\ig-carousel-producer" "$Dest\ig-carousel-producer"
         Write-Host "[+] Installed loose skills -> $Dest"
     }
     "claude-global" {
@@ -32,6 +33,7 @@ switch ($Target) {
         New-Item -ItemType Directory -Force -Path $Dest | Out-Null
         Copy-Item -Recurse -Force "$RepoRoot\skills\reel-producer" "$Dest\reel-producer"
         Copy-Item -Recurse -Force "$RepoRoot\skills\ig-bilingual-seo" "$Dest\ig-bilingual-seo"
+        Copy-Item -Recurse -Force "$RepoRoot\skills\ig-carousel-producer" "$Dest\ig-carousel-producer"
         Write-Host "[+] Installed Claude Code global skills -> $Dest"
     }
     "project" {
@@ -39,6 +41,7 @@ switch ($Target) {
         New-Item -ItemType Directory -Force -Path $Dest | Out-Null
         Copy-Item -Recurse -Force "$RepoRoot\skills\reel-producer" "$Dest\reel-producer"
         Copy-Item -Recurse -Force "$RepoRoot\skills\ig-bilingual-seo" "$Dest\ig-bilingual-seo"
+        Copy-Item -Recurse -Force "$RepoRoot\skills\ig-carousel-producer" "$Dest\ig-carousel-producer"
         Write-Host "[+] Installed project-local skills -> $Dest"
     }
 }

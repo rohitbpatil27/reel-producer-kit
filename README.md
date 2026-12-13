@@ -110,8 +110,12 @@ reel-producer-kit/
     │       ├── st1_style_drt.py             # Safe Resolve ST1 XML Track Style patcher
     │       ├── preview_ig_safe_zone.py      # Renders Instagram UI overlay check mockup
     │       └── audit_and_rate_reel.py       # Dual-mode 100-point RPQI pre-delivery gate
-    └── ig-bilingual-seo/
-        └── SKILL.md                         # Bilingual English + regional caption & SEO guide
+    ├── ig-bilingual-seo/
+    │   └── SKILL.md                         # Bilingual English + regional caption & SEO guide
+    └── ig-carousel-producer/
+        ├── SKILL.md                         # 1080x1080 & 1080x1350 carousel & photo restoration standard
+        └── scripts/
+            └── restore_event_photos.py      # EXIF orient, white-balance & sharpen raw event photos
 ```
 
 ---

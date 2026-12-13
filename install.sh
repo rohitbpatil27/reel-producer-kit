@@ -23,6 +23,7 @@ case "$TARGET" in
     mkdir -p "$DEST"
     cp -R "$REPO_ROOT/skills/reel-producer" "$DEST/"
     cp -R "$REPO_ROOT/skills/ig-bilingual-seo" "$DEST/"
+    cp -R "$REPO_ROOT/skills/ig-carousel-producer" "$DEST/"
     echo "[+] Installed Antigravity skills -> $DEST"
     ;;
   claude-global)
@@ -30,6 +31,7 @@ case "$TARGET" in
     mkdir -p "$DEST"
     cp -R "$REPO_ROOT/skills/reel-producer" "$DEST/"
     cp -R "$REPO_ROOT/skills/ig-bilingual-seo" "$DEST/"
+    cp -R "$REPO_ROOT/skills/ig-carousel-producer" "$DEST/"
     echo "[+] Installed Claude Code global skills -> $DEST"
     ;;
   project)
@@ -37,6 +39,7 @@ case "$TARGET" in
     mkdir -p "$DEST"
     cp -R "$REPO_ROOT/skills/reel-producer" "$DEST/"
     cp -R "$REPO_ROOT/skills/ig-bilingual-seo" "$DEST/"
+    cp -R "$REPO_ROOT/skills/ig-carousel-producer" "$DEST/"
     echo "[+] Installed project-local skills -> $DEST"
     ;;
   *)

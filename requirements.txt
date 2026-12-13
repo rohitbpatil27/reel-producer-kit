@@ -3,5 +3,9 @@
 # Install Pillow for Instagram safe-zone overlay mockups (preview_ig_safe_zone.py):
 Pillow>=10.0.0
 
+# Optional for ig-carousel-producer (HTML -> PDF -> 1080x1080 / 1080x1350 PNG & photo restoration):
+numpy>=1.26.0
+pymupdf>=1.24.0
+
 # Optional fallback FFmpeg binary if FFmpeg is not installed system-wide on PATH:
 # imageio-ffmpeg>=0.5.1
