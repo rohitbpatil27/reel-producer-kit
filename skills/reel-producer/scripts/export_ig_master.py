@@ -150,7 +150,7 @@ def export_instagram_master(output_path, input_path=None, fps=30, burn_subtitles
         cmd = [
             ffmpeg, "-y", "-i", src_video,
             "-vf", "scale=1080:1920:flags=lanczos,setsar=1",
-            "-af", "loudnorm=I=-14.5:TP=-1.0:LRA=7",
+            "-af", "loudnorm=I=-14.5:TP=-1.5:LRA=7",
             "-c:v", "libx264",
             "-profile:v", "high",
             "-level:v", h264_level,

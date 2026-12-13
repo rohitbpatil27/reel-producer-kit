@@ -111,3 +111,7 @@ Run `scripts/export_ig_master.py --fps <30|60> --out <Downloads/Client_FINAL.mp4
    - Run `scripts/audit_and_rate_reel.py` (`--mode resolve` or `--mode file --video <final.mp4> --archetype <archetype>`).
    - Extract and visually inspect a **cut-boundary contact sheet** + **`preview_ig_safe_zone.py`** mockup, and **listen** to the final rendered audio track (`mp3` extract) before delivering to the client.
    - *Resolve Export Cleanup Rule:* Always call `tl.ClearMarkInOut()` and restore `SelectAllFrames=True` after partial test-frame renders.
+   - *Resolve Scripting & FFmpeg 9.1+ Hygiene:*
+     - Set `proj.SetSetting("timelineFrameRate", "30")` and `1080x1920` **before** importing audio or creating a timeline (prevents 24fps audio duration scaling).
+     - Use non-sequential filenames (`ov_a_hook.png`, `ov_b_crowd.png`) when importing overlays so Resolve's Image Sequence detector never groups them, or render exact-duration ProRes 4444 alpha `.mov` overlays (`prores_ks -profile:v 4444 -pix_fmt yuva444p10le`, never QuickTime PNG `-c:v png`) for frame-exact `V2`/`V3` placement.
+     - Use `-fps_mode cfr` on FFmpeg 9.1+ (`-vsync` was removed), `TP=-1.5` in single-pass `loudnorm` so AAC inter-sample peaks stay `<= -1.0 dBTP`, and `stderr=subprocess.DEVNULL` when piping raw frames into FFmpeg from Python.

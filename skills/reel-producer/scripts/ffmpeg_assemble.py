@@ -165,10 +165,10 @@ def assemble_from_plan(plan_path, out_path):
                 "-i", str(m_src),
                 "-map", "0:v:0", "-map", "1:a:0",
                 "-t", f"{total_dur:.3f}",
-                "-af", f"afade=t=in:st=0:d={fade_in:.2f},afade=t=out:st={fade_out_st:.2f}:d={fade_out:.2f},loudnorm=I=-14.5:TP=-1.0:LRA=7",
+                "-af", f"afade=t=in:st=0:d={fade_in:.2f},afade=t=out:st={fade_out_st:.2f}:d={fade_out:.2f},loudnorm=I=-14.5:TP=-1.5:LRA=7",
             ]
         else:
-            cmd += ["-af", "loudnorm=I=-14.5:TP=-1.0:LRA=7"]
+            cmd += ["-af", "loudnorm=I=-14.5:TP=-1.5:LRA=7"]
 
         crf = 15 if fps >= 60 else 16
         maxrate = "12M" if fps >= 60 else "10M"
