@@ -77,11 +77,13 @@ Run `scripts/export_ig_master.py --fps <30|60> --out <Downloads/Client_FINAL.mp4
    - Inspect sentence joins at high resolution and actually audition short trimmed WAV slices around tricky cuts or foreign/technical pronunciation fixes.
    - Cut false starts AND redundant two-take restatements where the speaker repeats the exact same point twice. Keep gaps between clauses `<= 0.25s`.
    - Use **Alternating Camera Punch-Ins** (`1.170x` wide vs `1.320x` chest/eye emphasis) on Track `V1`, or bridge body shifts with `4.0–4.7s` `V2` B-roll starting `20–30 frames` before the cut. When the presenter demonstrates fabrics/products on a counter in the lower third, use `1.07x` wide or `1.17x` with `Tilt = +140` to keep both presenter and counter in frame, and zoom macro fabric hooks/B-roll to `1.44x–1.50x`.
-3. **Zero-Shake B-Roll & Anti-Freeze Law:**
+3. **Zero-Shake B-Roll, Stabilization & Smooth Transitions:**
+   - Run 2-pass FFmpeg `vidstabdetect` (`shakiness=8:accuracy=15`) + `vidstabtransform` (`smoothing=22:zoom=4:optzoom=1:interpol=bicubic`, using `cwd` + relative `.trf` filename on Windows) on handheld/gimbal clips so every shot is tripod-steady.
+   - For voiceover-only / fast-cut reels (`30–35s` target for high 3s hold + completion), chain `0.25s` smooth `xfade` transitions (`fade`, `smoothleft`, `dissolve`) between stabilized + AI clips, and align brand visuals (e.g., *Raymond*, *Siyaram*) to exact spoken word timestamps.
    - Animate static AI/product images only with 2x-supersampled subpixel affine ease-out (`1.00x -> 1.07x`) and keep DaVinci `DynamicZoomEase = 0` (never use integer `zoompan`). For menswear/retail fabric reels, pair `[Real Counter Fabric Roll (2.6–3.0s) -> Swatch-Matched AI Lookbook (3.0–3.5s)]` into one composite `V2` clip.
    - Never freeze a screenshot of the speaker on `V2` while their voice keeps talking.
 4. **Audio Mixing (`-14.5 LUFS` Mobile Punch):**
-   - Apply Voice Isolation (`~75%` in Fairlight or gentle noise/highpass cleanup in FFmpeg) on speech `A1`.
+   - Apply Voice Isolation (`35%` on clean lavalier/voiceover takes to preserve natural vocal timbre without robotic artifacts; up to `75%` only for noisy rooms) on speech `A1`. Verify ending takes so the main presenter's real voice is preserved.
    - Keep music `A2` **10–13 dB below dialogue** (`~ -17.5 LUFS` raw stem before `-14.5 LUFS` mix normalization so music settles around `-24 to -26 dB` rather than becoming inaudible `-32 LUFS` mush), carved at `2.4 kHz` (`-3 dB`) with `highpass=f=90`.
    - On `editorial_60fps` music montages, trim video cuts directly to measured musical onset/slam beats (verified via waveform transient peaks) and fade out cleanly over a dedicated closing studio card.
 
@@ -104,7 +106,7 @@ Run `scripts/export_ig_master.py --fps <30|60> --out <Downloads/Client_FINAL.mp4
 ## 6. Cover Thumbnails, Bilingual SEO Captions & Mandatory QA Gate
 
 1. **Cover Thumbnails (`1080x1920`, `1:1` & `3:4` Grid Safe):**
-   - Follow niche benchmarks ([references/benchmarks_playbook.md](references/benchmarks_playbook.md)): avoid clunky rectangular banner boxes, noisy stickers, and tiny corner logos. Keep eyes/titles centered inside `Y = 420..1500`.
+   - Follow niche benchmarks ([references/benchmarks_playbook.md](references/benchmarks_playbook.md)): avoid clunky rectangular banner boxes, noisy stickers, tiny corner logos, and dull dark fabric-only covers. Prefer vibrant 3-panel editorial lookbook triptychs (with unobstructed faces and `Y = 1020..1400` lower-center typography inside `Y = 420..1500`).
 2. **Bilingual / Niche SEO Captions:**
    - Use `ig-bilingual-seo` (or `ig-caption` + `ig-human` if installed): lead Line 1 (`<= 125 chars`) with a concrete keyword + hook, crisp English + regional paragraph if bilingual (avoiding zero-width non-joiners `\u200c`/`\u200b` in Indic text, using contractions & varied sentence lengths for `detect.py >= 70 PASS`), **one clear CTA**, and `<= 3` targeted niche hashtags (zero `#fyp`/`#viral` walls).
 3. **Mandatory Self-Audit Before Delivery (`RPQI >= 95`):**
