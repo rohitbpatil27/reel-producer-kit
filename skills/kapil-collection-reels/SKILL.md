@@ -60,3 +60,4 @@ For every approved reel concept, generate and sync to both `C:\Projects\04_Clien
 3. **`headline_badges/`**: 4 transparent `1080x1920` PNG badges in Kapil Collection's Crimson (`#8B0000`), Gold (`#C5A059`), and Cream (`#FDF8F0`) theme.
 4. **2-Page Print-Ready PDF**: ReportLab A4 Shoot Guide (Page 1: Header, Quick Stats, Props, NK Kannada Teleprompter; Page 2: Beat Sheet & Caption).
 5. **Hook Audit**: Score every hook using `skills/ig-reel/hookscore.py` before finalizing (target `75+ STRONG`).
+6. **`TELEPROMPTER.txt` (When Shooting on Glass Teleprompter / DigioCraft ProShot V5)**: Plain UTF-8 `.txt` with 3–5 words per line, stripped of beat numbers/timecodes/camera cues, blank line between beats, and 2–3 blank buffer lines top/bottom.

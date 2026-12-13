@@ -135,6 +135,15 @@ When writing for a regional or local retail business (or when `voice.md` specifi
 2. **Sound like a real shopkeeper, not an ad.** Use the exact cadence and verb endings of the region (for Vijayapura / North Karnataka Kannada: *aagteti, aiteti, irteti, nodri, maadri, tagontiri, barri, aagudilla, bhal, cholo*). Avoid textbook/Bangalore Kannada or stiff corporate phrasing.
 3. **Anchor in genuine local geo & climate context.** Mention the city, bazaar/road, local weather, commute habits, or regional cultural traditions **only where genuinely relevant to the product** (e.g., Bijapur heat/bisilu for breathable cotton & linen vs polyester, two-wheeler office commutes for 4-way stretch trousers, North Karnataka *maava-atthe* / *aasan* wedding gifting). Never force geo-references into unrelated lines.
 
+## Teleprompter Export (DigioCraft ProShot V5 / Glass Teleprompters)
+
+When the presenter shoots using a mirrored glass teleprompter (e.g., **DigioCraft ProShot V5**), do not hand them the PDF or beat-sheet Markdown to load into the app. Also generate a plain UTF-8 **`TELEPROMPTER.txt`** file:
+
+- **3–5 words per line:** Break sentences into short vertical chunks so the speaker's eyes stay locked on the lens without scanning left-to-right.
+- **Strip beat numbers, timecodes, and camera/editor cues** (`[Punch-in 1.150x]` etc.); keep only minimal `[PROP / PAUSE]` cues if needed.
+- **Double-space between beats** for natural breathing/scroll pacing, plus **2–3 blank buffer lines** at the top and bottom for remote start/stop margin.
+- **Target ~145–155 WPM** scroll speed with Mirror Mode enabled.
+
 ## Example
 
 ```
