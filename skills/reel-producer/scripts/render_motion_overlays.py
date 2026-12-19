@@ -82,8 +82,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     max-width: 920px;
   }}
   .tag-shimmer {{
-    position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
-    background: linear-gradient(105deg, transparent 0%, rgba(243,212,138,0.22) 50%, transparent 100%);
+    position: absolute; top: 0; left: 0; width: 60%; height: 100%;
+    transform: translateX(-700px);
+    background: linear-gradient(105deg, transparent 0%, rgba(243,212,138,0.24) 50%, transparent 100%);
   }}
   .tag-kicker {{
     font-size: 18px; font-weight: 700; letter-spacing: 4px;
@@ -119,9 +120,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <script>
   const tl = gsap.timeline({{ paused: true }});
 {js_animations}
-  window.__hf = {{
-    seek(t) {{ tl.seek(t, false); }}
-  }};
+  window.__timelines = window.__timelines || {{}};
+  window.__timelines["motion-overlays"] = tl;
 </script>
 </body>
 </html>
@@ -172,7 +172,7 @@ def build_composition_html(events: list, total_dur: float) -> str:
   tl.from("#{sid} .tag", {{ opacity: 0, y: 28, scale: 0.93, duration: 0.34, ease: "back.out(1.4)" }}, {st:.3f});
   tl.from("#{sid} .tag-kicker", {{ opacity: 0, y: 10, duration: 0.25, ease: "power3.out" }}, {st + 0.07:.3f});
   tl.from("#{sid} .tag-main", {{ opacity: 0, y: 12, duration: 0.28, ease: "power3.out" }}, {st + 0.13:.3f});
-  tl.to("#{sid} .tag-shimmer", {{ left: "140%", duration: 0.65, ease: "power2.inOut" }}, {st + 0.25:.3f});
+  tl.fromTo("#{sid} .tag-shimmer", {{ x: -700 }}, {{ x: 1400, duration: 0.65, ease: "power2.inOut" }}, {st + 0.25:.3f});
   tl.to("#{sid} .tag", {{ opacity: 0, y: -16, scale: 0.97, duration: 0.24, ease: "power2.in" }}, {exit_t:.3f});""")
 
         elif kind == "endcard":
