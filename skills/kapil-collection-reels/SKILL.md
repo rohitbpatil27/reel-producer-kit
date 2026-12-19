@@ -6,7 +6,7 @@ description: >-
 
 # Kapil Collection Reels Skill
 
-This skill produces **shoot-ready, zero-translation Instagram Reel packages** for **Kapil Collection** (B.S. Road, Sharoff Bazaar, Vijayapura – 586101 | Phone: 9880333885 | Estd. 1985).
+This skill produces **shoot-ready, zero-translation Instagram Reel packages** for **Kapil Collection** (B.S. Road, Saraf Bazar, Vijayapura – 586101 | Phone: 9880333885 | Estd. 1985).
 
 Every script must be written **directly in natural North Karnataka (Vijayapura/Bijapur) Kannada** so the presenter (Javeed / store team) can read and shoot immediately on set without translating from English or Standard Kannada.
 
@@ -48,7 +48,7 @@ Weave in local Bijapur / North Karnataka context **only where it genuinely stren
 - **Climate & Heat (*Bijapur bisilu*):** Use when contrasting breathable pure cotton / Linen Club against sweaty synthetic polyester, or explaining collar fusing failure after washes.
 - **Daily Commute:** Use for 4-way stretch formal trousers (*"Bijapur nalli bike mele office-ge hogo mundhe aagli, 8 gante desk kelsa aagli..."*).
 - **Regional Wedding Culture:** Use for North Karnataka *lagna* hall stage lights/heat (Haldi, Muhurtham, Reception shirting) and *maava-atthe / bandhu-balaga / Aasan* wedding gifting prestige.
-- **Location Anchor:** Always end with a clear, natural callout to **Sharoff Bazaar, B.S. Road, Vijayapura**.
+- **Location Anchor:** Always end with a clear, natural callout to **Saraf Bazar, B.S. Road, Vijayapura**.
 
 ---
 
@@ -56,7 +56,7 @@ Weave in local Bijapur / North Karnataka context **only where it genuinely stren
 
 For every approved reel concept, generate and sync to `C:\Projects\04_Clients & Business\Reach Agency\clients\kapilcollection\videoEditing\reels\<slug>\` (plus copy the 2-page PDF to `C:\Projects\04_Clients & Business\Reach Agency\clients\kapilcollection\scripts\`):
 1. **`SCRIPT.md`**: Teleprompter NK Kannada script with acting cues, timed beat sheet (`1.000x` wide vs `1.150x` punch-in), and DaVinci Resolve track layout (Badges at `Y = -280`).
-2. **`CAPTION.txt`**: Instagram SEO-first caption linted with `skills/ig-caption/caption.py` (`VERDICT READY`: key search terms in first `<125` chars so it lands whole before `... more`, max **5 hashtags**, single keyword CTA, Sharoff Bazaar address & phone).
+2. **`CAPTION.txt`**: Instagram SEO-first caption linted with `skills/ig-caption/caption.py` (`VERDICT READY`: key search terms in first `<125` chars so it lands whole before `... more`, max **5 hashtags**, single keyword CTA, Saraf Bazar address & phone).
 3. **`headline_badges/`**: 4 transparent `1080x1920` PNG badges in Kapil Collection's Crimson (`#8B0000`), Gold (`#C5A059`), and Cream (`#FDF8F0`) theme.
 4. **2-Page Print-Ready PDF**: ReportLab A4 Shoot Guide (Page 1: Header, Quick Stats, Props, NK Kannada Teleprompter; Page 2: Beat Sheet & Caption), saved in both the reel folder and `scripts/`.
 5. **Hook Audit**: Score every hook using `skills/ig-reel/hookscore.py` before finalizing (target `75+ STRONG`).
