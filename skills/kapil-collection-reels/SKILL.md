@@ -8,7 +8,7 @@ description: >-
 
 This skill produces **shoot-ready, zero-translation Instagram Reel packages** for **Kapil Collection** (B.S. Road, Saraf Bazar, Vijayapura – 586101 | Phone: 9880333885 | Estd. 1985).
 
-Every script must be written **directly in natural North Karnataka (Vijayapura/Bijapur) Kannada** so the presenter (Javeed / store team) can read and shoot immediately on set without translating from English or Standard Kannada.
+Every script must be written **directly in natural North Karnataka (Vijayapura/Bijapur) Kannada** so the presenter (Akshay / store team) can read and shoot immediately on set without translating from English or Standard Kannada.
 
 ---
 
